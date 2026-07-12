@@ -25,51 +25,28 @@ const CTA_HREF = "#comprar";
 
 function Index() {
   const [isSelectionModalOpen, setIsSelectionModalOpen] = useState(false);
-
-  useEffect(() => {
-    const handleCtaClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const anchor = target.closest("a");
-      if (anchor) {
-        const href = anchor.getAttribute("href");
-        // Intercept all CTA clicks (either '#comprar' or text matching Quero Experiência / Quero o Kit)
-        if (
-          href === "#comprar" || 
-          (href === "#" && (
-            anchor.textContent?.includes("Quero Experiência") || 
-            anchor.textContent?.includes("Quero começar") ||
-            anchor.textContent?.includes("Quero o Kit")
-          ))
-        ) {
-          e.preventDefault();
-          setIsSelectionModalOpen(true);
-        }
-      }
-    };
-    document.addEventListener("click", handleCtaClick);
-    return () => document.removeEventListener("click", handleCtaClick);
-  }, []);
+  const openModal = () => setIsSelectionModalOpen(true);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Nav />
+      <Nav onCtaClick={openModal} />
       <main>
-        <Hero />
+        <Hero onCtaClick={openModal} />
         <Benefits />
         <ProductGallery />
-        <ThreeOptions />
+        <ThreeOptions onCtaClick={openModal} />
         <Timeline />
         <Reflexology />
-        <Simulator />
+        <Simulator onCtaClick={openModal} />
         <Videos />
         <Testimonials />
         <BeforeAfter />
-        <Upsell />
+        <Upsell onCtaClick={openModal} />
         <FAQ />
-        <FinalCTA />
+        <FinalCTA onCtaClick={openModal} />
       </main>
       <Footer />
-      <StickyMobileCTA />
+      <StickyMobileCTA onCtaClick={openModal} />
       <WhatsAppButton />
       <SelectionModal 
         isOpen={isSelectionModalOpen} 
@@ -80,7 +57,7 @@ function Index() {
 }
 
 /* ---------- Nav ---------- */
-function Nav() {
+function Nav({ onCtaClick }: { onCtaClick: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 20);
@@ -105,6 +82,7 @@ function Nav() {
           </nav>
           <a
             href={CTA_HREF}
+            onClick={(e) => { e.preventDefault(); onCtaClick(); }}
             className="hidden rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:opacity-95 md:inline-flex"
           >
             Quero começar
@@ -116,7 +94,7 @@ function Nav() {
 }
 
 /* ---------- Hero ---------- */
-function Hero() {
+function Hero({ onCtaClick }: { onCtaClick: () => void }) {
   const seals = ["Atendimento Premium", "Mais Conforto", "Mais Indicações", "Ticket Médio Maior"];
   return (
     <section className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24 bg-hero">
@@ -134,7 +112,11 @@ function Hero() {
             Profissionais de beleza, podologia e estética estão aumentando o valor percebido dos seus atendimentos usando a Reflexologia Podal como diferencial.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={CTA_HREF} className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition hover:translate-y-[-1px]">
+            <a 
+              href={CTA_HREF} 
+              onClick={(e) => { e.preventDefault(); onCtaClick(); }}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition hover:translate-y-[-1px]"
+            >
               Quero Experiência Premium <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </a>
             <a href="#videos" className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-white px-6 py-3.5 text-sm font-semibold text-foreground shadow-soft transition hover:bg-surface">
@@ -288,7 +270,7 @@ function ProductGallery() {
 }
 
 /* ---------- Three Options ---------- */
-function ThreeOptions() {
+function ThreeOptions({ onCtaClick }: { onCtaClick: () => void }) {
   const cols = [
     {
       tag: "❌ Atendimento comum",
@@ -356,7 +338,11 @@ function ThreeOptions() {
                   ))}
                 </ul>
                 {premium && (
-                  <a href={CTA_HREF} className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-gradient px-5 py-3 text-sm font-semibold text-primary-foreground shadow-soft">
+                  <a 
+                    href={CTA_HREF} 
+                    onClick={(e) => { e.preventDefault(); onCtaClick(); }}
+                    className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-gradient px-5 py-3 text-sm font-semibold text-primary-foreground shadow-soft"
+                  >
                     Quero Experiência Premium <ArrowRight className="h-4 w-4" />
                   </a>
                 )}
@@ -486,7 +472,7 @@ function Reflexology() {
 }
 
 /* ---------- Simulator ---------- */
-function Simulator() {
+function Simulator({ onCtaClick }: { onCtaClick: () => void }) {
   const [clientes, setClientes] = useState(10);
   const [preco, setPreco] = useState(20);
   const monthly = useMemo(() => clientes * preco * 22, [clientes, preco]);
@@ -508,7 +494,11 @@ function Simulator() {
             <div className="mt-4 text-sm text-white/70">
               Só com o adicional da experiência premium — sem contar novas indicações e recorrência.
             </div>
-            <a href={CTA_HREF} className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft">
+            <a 
+              href={CTA_HREF} 
+              onClick={(e) => { e.preventDefault(); onCtaClick(); }}
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft"
+            >
               Quero começar hoje <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -662,7 +652,7 @@ function BeforeAfter() {
 }
 
 /* ---------- Upsell ---------- */
-function Upsell() {
+function Upsell({ onCtaClick }: { onCtaClick: () => void }) {
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4">
@@ -675,7 +665,11 @@ function Upsell() {
             <p className="mt-4 text-ink-muted">
               Ofereça massagem também nas costas, lombar e pernas enquanto a cliente realiza os procedimentos. Uma camada extra de conforto que multiplica o valor percebido.
             </p>
-            <a href={CTA_HREF} className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft">
+            <a 
+              href={CTA_HREF} 
+              onClick={(e) => { e.preventDefault(); onCtaClick(); }}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft"
+            >
               Quero o Kit Completo <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -731,7 +725,7 @@ function FAQ() {
 }
 
 /* ---------- Final CTA ---------- */
-function FinalCTA() {
+function FinalCTA({ onCtaClick }: { onCtaClick: () => void }) {
   return (
     <section id="comprar" className="py-20 md:py-32">
       <div className="mx-auto max-w-5xl px-4">
@@ -749,7 +743,11 @@ function FinalCTA() {
             <p className="mx-auto mt-4 max-w-xl text-white/70">
               Comece hoje. Aumente seu ticket médio, encante suas clientes e transforme cada atendimento em marketing orgânico.
             </p>
-            <a href={CTA_HREF} className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-4 text-base font-bold shadow-glow transition hover:translate-y-[-1px]">
+            <a 
+              href={CTA_HREF} 
+              onClick={(e) => { e.preventDefault(); onCtaClick(); }}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-4 text-base font-bold shadow-glow transition hover:translate-y-[-1px]"
+            >
               Quero Experiência Premium <ArrowRight className="h-5 w-5" />
             </a>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
@@ -817,10 +815,14 @@ function Footer() {
 }
 
 /* ---------- Floating widgets ---------- */
-function StickyMobileCTA() {
+function StickyMobileCTA({ onCtaClick }: { onCtaClick: () => void }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/90 p-3 backdrop-blur md:hidden">
-      <a href={CTA_HREF} className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-gradient py-3.5 text-sm font-semibold text-primary-foreground shadow-soft">
+      <a 
+        href={CTA_HREF} 
+        onClick={(e) => { e.preventDefault(); onCtaClick(); }}
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-gradient py-3.5 text-sm font-semibold text-primary-foreground shadow-soft"
+      >
         <Zap className="h-4 w-4" /> Quero Experiência Premium
       </a>
     </div>
