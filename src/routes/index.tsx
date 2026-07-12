@@ -548,6 +548,9 @@ function useAnimatedNumber(target: number) {
 /* ---------- Videos ---------- */
 function Videos() {
   const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const videoList = [
     {
@@ -594,6 +597,37 @@ function Videos() {
     },
   ];
 
+  const checkScroll = () => {
+    if (scrollRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+      setCanScrollLeft(scrollLeft > 5);
+      setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 5);
+    }
+  };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) {
+      el.addEventListener("scroll", checkScroll);
+      checkScroll();
+      window.addEventListener("resize", checkScroll);
+    }
+    return () => {
+      if (el) {
+        el.removeEventListener("scroll", checkScroll);
+      }
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
+
+  const scroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const { clientWidth } = scrollRef.current;
+      const scrollAmount = direction === "left" ? -clientWidth * 0.75 : clientWidth * 0.75;
+      scrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+
   useEffect(() => {
     if (activeVideo) {
       document.body.style.overflow = "hidden";
@@ -606,21 +640,54 @@ function Videos() {
   }, [activeVideo]);
 
   return (
-    <section id="videos" className="bg-surface py-20 md:py-28">
+    <section id="videos" className="bg-surface py-20 md:py-28 relative overflow-hidden">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHead 
-          eyebrow="Reações reais" 
-          title="Veja a reação das clientes" 
-          sub="Momentos capturados dentro de espaços que já elevaram o padrão e transformaram seus atendimentos." 
-        />
-        
-        {/* Grid de Vídeos */}
-        <div className="mt-14 grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Reações reais</div>
+            <h2 className="mt-3 text-balance font-display text-3xl font-extrabold leading-tight md:text-4xl">Veja a reação das clientes</h2>
+            <p className="mt-4 text-ink-muted">Momentos capturados dentro de espaços que já elevaram o padrão e transformaram seus atendimentos.</p>
+          </div>
+          
+          {/* Slide Navigation Buttons */}
+          <div className="flex gap-2 shrink-0">
+            <button
+              onClick={() => scroll("left")}
+              disabled={!canScrollLeft}
+              className={`flex h-12 w-12 items-center justify-center rounded-full border border-border bg-white text-ink transition-all ${
+                canScrollLeft 
+                  ? "hover:bg-surface-2 cursor-pointer shadow-soft opacity-100" 
+                  : "opacity-40 cursor-not-allowed"
+              }`}
+              aria-label="Anterior"
+            >
+              <ChevronDown className="h-5 w-5 rotate-90" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              disabled={!canScrollRight}
+              className={`flex h-12 w-12 items-center justify-center rounded-full border border-border bg-white text-ink transition-all ${
+                canScrollRight 
+                  ? "hover:bg-surface-2 cursor-pointer shadow-soft opacity-100" 
+                  : "opacity-40 cursor-not-allowed"
+              }`}
+              aria-label="Próximo"
+            >
+              <ChevronDown className="h-5 w-5 -rotate-90" />
+            </button>
+          </div>
+        </div>
+
+        {/* Carousel Container */}
+        <div 
+          ref={scrollRef}
+          className="flex gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory scroll-smooth pb-6 px-1"
+        >
           {videoList.map((v) => (
             <div 
               key={v.id} 
               onClick={() => setActiveVideo(v.src)}
-              className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-border bg-black shadow-soft cursor-pointer transition hover:shadow-elevated hover:-translate-y-1"
+              className="group relative aspect-[9/16] w-[260px] sm:w-[280px] shrink-0 overflow-hidden rounded-3xl border border-border bg-black shadow-soft cursor-pointer transition hover:shadow-elevated hover:-translate-y-1 snap-start"
             >
               {/* Vídeo Tag como Background (Carrega primeiro frame) */}
               <video 
