@@ -547,26 +547,137 @@ function useAnimatedNumber(target: number) {
 
 /* ---------- Videos ---------- */
 function Videos() {
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+
+  const videoList = [
+    {
+      id: 1,
+      src: "/videos/reflexologia_podal (1).mp4",
+      title: "Encantamento no Atendimento",
+      tag: "Reação #1",
+    },
+    {
+      id: 2,
+      src: "/videos/reflexologia_podal (2).mp4",
+      title: "Reação Imediata da Cliente",
+      tag: "Reação #2",
+    },
+    {
+      id: 3,
+      src: "/videos/reflexologia_podal (3).mp4",
+      title: "Sessão Completa de Bem-estar",
+      tag: "Reação #3",
+    },
+    {
+      id: 4,
+      src: "/videos/reflexologia_podal (4).mp4",
+      title: "Elevação do Padrão do Espaço",
+      tag: "Reação #4",
+    },
+    {
+      id: 5,
+      src: "/videos/reflexologia_podal (5).mp4",
+      title: "Conforto no Atendimento",
+      tag: "Reação #5",
+    },
+    {
+      id: 6,
+      src: "/videos/reflexologia_podal (6).mp4",
+      title: "Protocolo de Reflexologia Podal",
+      tag: "Reação #6",
+    },
+    {
+      id: 7,
+      src: "/videos/reflexologia_podal (7).mp4",
+      title: "Fidelização e Experiência Uau",
+      tag: "Reação #7",
+    },
+  ];
+
+  useEffect(() => {
+    if (activeVideo) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [activeVideo]);
+
   return (
     <section id="videos" className="bg-surface py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHead eyebrow="Reações reais" title="Veja a reação das clientes" sub="Momentos capturados dentro de espaços que já elevaram o padrão." />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="group relative aspect-[9/12] overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-ink to-[oklch(0.25_0.02_260)] shadow-soft">
-              <div className="absolute inset-0 grid place-items-center">
-                <button className="grid h-16 w-16 place-items-center rounded-full bg-white/90 text-ink shadow-glow transition group-hover:scale-105">
-                  <Play className="h-6 w-6 translate-x-0.5" />
+        <SectionHead 
+          eyebrow="Reações reais" 
+          title="Veja a reação das clientes" 
+          sub="Momentos capturados dentro de espaços que já elevaram o padrão e transformaram seus atendimentos." 
+        />
+        
+        {/* Grid de Vídeos */}
+        <div className="mt-14 grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {videoList.map((v) => (
+            <div 
+              key={v.id} 
+              onClick={() => setActiveVideo(v.src)}
+              className="group relative aspect-[9/16] overflow-hidden rounded-3xl border border-border bg-black shadow-soft cursor-pointer transition hover:shadow-elevated hover:-translate-y-1"
+            >
+              {/* Vídeo Tag como Background (Carrega primeiro frame) */}
+              <video 
+                src={v.src} 
+                preload="metadata" 
+                muted 
+                playsInline 
+                className="absolute inset-0 h-full w-full object-cover opacity-80 brightness-[0.8] transition duration-500 group-hover:scale-105 group-hover:brightness-[0.7]" 
+              />
+              
+              {/* Play Button Overlay */}
+              <div className="absolute inset-0 flex items-center justify-center z-10">
+                <button className="grid h-14 w-14 place-items-center rounded-full bg-white/90 text-ink shadow-glow transition group-hover:scale-110 group-hover:bg-white">
+                  <Play className="h-5 w-5 translate-x-0.5 text-brand fill-brand" />
                 </button>
               </div>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-5 text-white">
-                <div className="text-xs opacity-80">Depoimento #{i}</div>
-                <div className="font-semibold">"Minhas clientes ficaram encantadas"</div>
+              
+              {/* Text Content Overlay */}
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5 text-white z-15">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-brand">{v.tag}</div>
+                <div className="font-semibold text-sm mt-1 leading-snug">{v.title}</div>
               </div>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Lightbox Video Player Modal */}
+      {activeVideo && (
+        <div className="fixed inset-0 z-55 flex items-center justify-center p-4 md:p-6">
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black/90 backdrop-blur-md transition-opacity duration-300"
+            onClick={() => setActiveVideo(null)}
+          />
+          
+          {/* Close Button */}
+          <button 
+            onClick={() => setActiveVideo(null)}
+            className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors p-3 rounded-full bg-black/50 hover:bg-black/80 z-20"
+            aria-label="Fechar vídeo"
+          >
+            <X className="h-6 w-6" />
+          </button>
+
+          {/* Video Container */}
+          <div className="relative w-full max-w-sm aspect-[9/16] rounded-2xl overflow-hidden shadow-elevated z-10 border border-white/10 animate-rise max-h-[85vh] flex items-center justify-center bg-black">
+            <video 
+              src={activeVideo} 
+              controls 
+              autoPlay 
+              playsInline 
+              className="h-full w-full object-contain"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
