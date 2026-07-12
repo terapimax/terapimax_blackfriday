@@ -24,6 +24,32 @@ export const Route = createFileRoute("/")({
 const CTA_HREF = "#comprar";
 
 function Index() {
+  const [isSelectionModalOpen, setIsSelectionModalOpen] = useState(false);
+
+  useEffect(() => {
+    const handleCtaClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const anchor = target.closest("a");
+      if (anchor) {
+        const href = anchor.getAttribute("href");
+        // Intercept all CTA clicks (either '#comprar' or text matching Quero Experiência / Quero o Kit)
+        if (
+          href === "#comprar" || 
+          (href === "#" && (
+            anchor.textContent?.includes("Quero Experiência") || 
+            anchor.textContent?.includes("Quero começar") ||
+            anchor.textContent?.includes("Quero o Kit")
+          ))
+        ) {
+          e.preventDefault();
+          setIsSelectionModalOpen(true);
+        }
+      }
+    };
+    document.addEventListener("click", handleCtaClick);
+    return () => document.removeEventListener("click", handleCtaClick);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Nav />
@@ -45,6 +71,10 @@ function Index() {
       <Footer />
       <StickyMobileCTA />
       <WhatsAppButton />
+      <SelectionModal 
+        isOpen={isSelectionModalOpen} 
+        onClose={() => setIsSelectionModalOpen(false)} 
+      />
     </div>
   );
 }
@@ -719,7 +749,7 @@ function FinalCTA() {
             <p className="mx-auto mt-4 max-w-xl text-white/70">
               Comece hoje. Aumente seu ticket médio, encante suas clientes e transforme cada atendimento em marketing orgânico.
             </p>
-            <a href="#" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-4 text-base font-bold shadow-glow transition hover:translate-y-[-1px]">
+            <a href={CTA_HREF} className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-8 py-4 text-base font-bold shadow-glow transition hover:translate-y-[-1px]">
               Quero Experiência Premium <ArrowRight className="h-5 w-5" />
             </a>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
@@ -817,6 +847,156 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
       <div className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">{eyebrow}</div>
       <h2 className="mt-3 text-balance font-display text-3xl font-extrabold leading-tight md:text-4xl">{title}</h2>
       {sub && <p className="mt-4 text-ink-muted">{sub}</p>}
+    </div>
+  );
+}
+
+/* ---------- Selection Modal ---------- */
+interface SelectionModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+function SelectionModal({ isOpen, onClose }: SelectionModalProps) {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handleProductSelection = (productName: string, priceText: string) => {
+    const baseMessage = `Olá! Vi o site da Terapimax e quero garantir a minha Experiência Premium. Escolhi o ${productName} no valor promocional (${priceText}). Como faço para finalizar o pedido?`;
+    const encodedText = encodeURIComponent(baseMessage);
+    const whatsappUrl = `https://wa.me/5511916109651?text=${encodedText}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    onClose();
+  };
+
+  const products = [
+    {
+      id: "branco",
+      name: "Massageador Terapimax - Branco Premium",
+      image: heroImg,
+      badge: "Clássico",
+      pricePix: "R$ 1.000 + frete",
+      priceInstallments: "10x de R$ 127",
+      description: "O design elegante que combina perfeitamente com qualquer ambiente profissional ou residencial.",
+    },
+    {
+      id: "preto",
+      name: "Massageador Terapimax - Preto Absoluto",
+      image: colorsImg,
+      badge: "Exclusivo",
+      pricePix: "R$ 1.000 + frete",
+      priceInstallments: "10x de R$ 127",
+      description: "Sofisticação e discrição em uma cor premium marcante para o seu estúdio.",
+    },
+    {
+      id: "kit",
+      name: "Kit Experiência do Cliente",
+      image: cushionImg,
+      badge: "Melhor Escolha",
+      isPremium: true,
+      pricePix: "R$ 1.190 + frete",
+      priceInstallments: "10x de R$ 149",
+      description: "Massageador de Pés + Almofada Massageadora Terapimax. A experiência de spa completa para o corpo todo.",
+    },
+  ];
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 overflow-y-auto">
+      {/* Backdrop */}
+      <div 
+        className="fixed inset-0 bg-black/70 backdrop-blur-md transition-opacity duration-300"
+        onClick={onClose}
+      />
+      
+      {/* Modal Container */}
+      <div className="relative w-full max-w-4xl rounded-3xl bg-white p-6 md:p-8 shadow-elevated z-10 animate-rise max-h-[90vh] overflow-y-auto border border-border">
+        {/* Close Button */}
+        <button 
+          onClick={onClose}
+          className="absolute top-4 right-4 text-ink-muted hover:text-ink transition-colors p-2 rounded-full hover:bg-surface-2"
+          aria-label="Fechar"
+        >
+          <X className="h-6 w-6" />
+        </button>
+
+        {/* Header */}
+        <div className="text-center mb-8 max-w-2xl mx-auto">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">Garante seu Desconto</span>
+          <h2 className="mt-2 text-2xl md:text-3xl font-extrabold text-ink leading-tight">Escolha sua Experiência Premium</h2>
+          <p className="mt-2 text-sm text-ink-muted leading-relaxed">
+            Selecione o modelo desejado abaixo para garantir as condições especiais e finalizar o pedido no WhatsApp com um atendente.
+          </p>
+        </div>
+
+        {/* Products Grid */}
+        <div className="grid gap-6 md:grid-cols-3">
+          {products.map((p) => (
+            <div 
+              key={p.id}
+              className={`relative flex flex-col rounded-2xl border bg-white p-5 shadow-soft transition-all duration-300 hover:shadow-elevated hover:-translate-y-1 ${
+                p.isPremium 
+                  ? "border-[oklch(0.68_0.19_355)] ring-2 ring-[oklch(0.68_0.19_355)/0.2]" 
+                  : "border-border"
+              }`}
+            >
+              {/* Badge */}
+              <span className={`absolute -top-3 left-4 rounded-full px-3 py-1 text-[10px] font-bold tracking-wide uppercase ${
+                p.isPremium 
+                  ? "bg-brand-pink text-white shadow-soft" 
+                  : "bg-surface-2 text-ink-muted border border-border"
+              }`}>
+                {p.badge}
+              </span>
+
+              {/* Image Container */}
+              <div className="mt-2 aspect-[4/3] rounded-xl bg-surface flex items-center justify-center p-3 overflow-hidden">
+                <img 
+                  src={p.image} 
+                  alt={p.name} 
+                  className="h-full w-full object-contain transition duration-500 hover:scale-105"
+                />
+              </div>
+
+              {/* Product Info */}
+              <div className="mt-4 flex-1 flex flex-col">
+                <h3 className="font-bold text-base text-ink leading-snug">{p.name}</h3>
+                <p className="mt-1 text-xs text-ink-muted leading-relaxed min-h-[3rem]">{p.description}</p>
+                
+                {/* Pricing Box */}
+                <div className="mt-4 py-3 px-4 rounded-xl bg-surface border border-border/60">
+                  <div className="text-[10px] text-ink-muted uppercase font-semibold">Valor Especial</div>
+                  <div className="text-xl font-extrabold text-brand mt-0.5">{p.priceInstallments}</div>
+                  <div className="text-xs text-ink-muted mt-1">
+                    ou <span className="font-semibold text-ink">{p.pricePix}</span> à vista
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <button
+                onClick={() => handleProductSelection(p.name, p.priceInstallments)}
+                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold text-white shadow-soft transition-all duration-300 hover:opacity-95 ${
+                  p.isPremium 
+                    ? "bg-brand-pink shadow-[0_4px_12px_rgba(230,81,133,0.3)] hover:shadow-[0_6px_16px_rgba(230,81,133,0.4)]" 
+                    : "bg-brand-gradient shadow-[0_4px_12px_rgba(10,131,127,0.2)] hover:shadow-[0_6px_16px_rgba(10,131,127,0.3)]"
+                }`}
+              >
+                <MessageCircle className="h-4.5 w-4.5 animate-pulse" /> Garantir no WhatsApp
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
