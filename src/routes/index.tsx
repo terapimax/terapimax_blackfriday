@@ -29,7 +29,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Nav onCtaClick={openModal} />
+      <Nav />
       <main>
         <Hero onCtaClick={openModal} />
         <Benefits />
@@ -37,11 +37,11 @@ function Index() {
         <ThreeOptions onCtaClick={openModal} />
         <Timeline />
         <Reflexology />
-        <Simulator onCtaClick={openModal} />
+        <Simulator />
         <Videos />
         <Testimonials />
         <BeforeAfter />
-        <Upsell onCtaClick={openModal} />
+        <Upsell />
         <FAQ />
         <FinalCTA onCtaClick={openModal} />
       </main>
@@ -57,7 +57,7 @@ function Index() {
 }
 
 /* ---------- Nav ---------- */
-function Nav({ onCtaClick }: { onCtaClick: () => void }) {
+function Nav() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 20);
@@ -82,7 +82,6 @@ function Nav({ onCtaClick }: { onCtaClick: () => void }) {
           </nav>
           <a
             href={CTA_HREF}
-            onClick={(e) => { e.preventDefault(); onCtaClick(); }}
             className="hidden rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:opacity-95 md:inline-flex"
           >
             Quero começar
@@ -472,7 +471,7 @@ function Reflexology() {
 }
 
 /* ---------- Simulator ---------- */
-function Simulator({ onCtaClick }: { onCtaClick: () => void }) {
+function Simulator() {
   const [clientes, setClientes] = useState(10);
   const [preco, setPreco] = useState(20);
   const monthly = useMemo(() => clientes * preco * 22, [clientes, preco]);
@@ -496,7 +495,6 @@ function Simulator({ onCtaClick }: { onCtaClick: () => void }) {
             </div>
             <a 
               href={CTA_HREF} 
-              onClick={(e) => { e.preventDefault(); onCtaClick(); }}
               className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft"
             >
               Quero começar hoje <ArrowRight className="h-4 w-4" />
@@ -652,7 +650,7 @@ function BeforeAfter() {
 }
 
 /* ---------- Upsell ---------- */
-function Upsell({ onCtaClick }: { onCtaClick: () => void }) {
+function Upsell() {
   return (
     <section className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4">
@@ -667,7 +665,6 @@ function Upsell({ onCtaClick }: { onCtaClick: () => void }) {
             </p>
             <a 
               href={CTA_HREF} 
-              onClick={(e) => { e.preventDefault(); onCtaClick(); }}
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-primary-foreground shadow-soft"
             >
               Quero o Kit Completo <ArrowRight className="h-4 w-4" />
@@ -906,7 +903,7 @@ function SelectionModal({ isOpen, onClose }: SelectionModalProps) {
       image: cushionImg,
       badge: "Melhor Escolha",
       isPremium: true,
-      pricePix: "R$ 1.190 + frete",
+      pricePix: "R$ 1.347 + frete",
       priceInstallments: "10x de R$ 149",
       description: "Massageador de Pés + Almofada Massageadora Terapimax. A experiência de spa completa para o corpo todo.",
     },
