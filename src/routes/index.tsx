@@ -16,6 +16,7 @@ import detailSofaImg from "@/assets/detail-sofa.jpg";
 import detailAngleLowImg from "@/assets/detail-angle-low.jpg";
 import detailCalfImg from "@/assets/detail-calf.png";
 import colorsImg from "@/assets/available-colors.png";
+import pretoAbsolutoImg from "@/assets/preto-absoluto.png";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -595,6 +596,48 @@ function Videos() {
       title: "Fidelização e Experiência Uau",
       tag: "Reação #7",
     },
+    {
+      id: 8,
+      src: "/videos/adriana_prova_social.mp4",
+      title: "Depoimento Adriana",
+      tag: "Reação #8",
+    },
+    {
+      id: 9,
+      src: "/videos/anderson.mp4",
+      title: "Depoimento Anderson",
+      tag: "Reação #9",
+    },
+    {
+      id: 10,
+      src: "/videos/campanha_almofada.mp4",
+      title: "Campanha Almofada",
+      tag: "Reação #10",
+    },
+    {
+      id: 11,
+      src: "/videos/whatsapp_2025_01_09.mp4",
+      title: "Demonstração de Uso",
+      tag: "Reação #11",
+    },
+    {
+      id: 12,
+      src: "/videos/whatsapp_2026_04_30.mp4",
+      title: "Experiência no Atendimento",
+      tag: "Reação #12",
+    },
+    {
+      id: 13,
+      src: "/videos/testemunho_marcos.mp4",
+      title: "Testemunho Marcos",
+      tag: "Reação #13",
+    },
+    {
+      id: 14,
+      src: "/videos/whatsapp_2025_01_05.mp4",
+      title: "Resultado e Satisfação",
+      tag: "Reação #14",
+    },
   ];
 
   const checkScroll = () => {
@@ -689,9 +732,9 @@ function Videos() {
               onClick={() => setActiveVideo(v.src)}
               className="group relative aspect-[9/16] w-[260px] sm:w-[280px] shrink-0 overflow-hidden rounded-3xl border border-border bg-black shadow-soft cursor-pointer transition hover:shadow-elevated hover:-translate-y-1 snap-start"
             >
-              {/* Vídeo Tag como Background (Carrega primeiro frame) */}
+              {/* Vídeo Tag como Background (Carrega primeiro frame com fragmento #t=0.001 para mobile/iOS) */}
               <video 
-                src={v.src} 
+                src={`${v.src}#t=0.001`} 
                 preload="metadata" 
                 muted 
                 playsInline 
@@ -752,12 +795,42 @@ function Videos() {
 /* ---------- Testimonials marquee ---------- */
 function Testimonials() {
   const items = [
-    { n: "Ana Beatriz", c: "São Paulo, SP", t: "Aumentei R$ 2.800 no faturamento em 30 dias. Minhas clientes amaram." },
-    { n: "Camila Rocha", c: "Curitiba, PR", t: "Minha agenda ficou lotada. Virou o diferencial do meu estúdio." },
-    { n: "Juliana Alves", c: "Rio de Janeiro, RJ", t: "As clientes filmam stories toda vez. Marketing orgânico total." },
-    { n: "Patrícia Lima", c: "Belo Horizonte, MG", t: "Comecei a cobrar +R$ 30 no protocolo e ninguém questiona." },
-    { n: "Fernanda Souza", c: "Porto Alegre, RS", t: "O nível de indicação triplicou. Melhor investimento do ano." },
-    { n: "Renata Duarte", c: "Salvador, BA", t: "Meu salão virou referência de atendimento premium na região." },
+    { 
+      n: "Ana Beatriz", 
+      c: "São Paulo, SP", 
+      t: "Aumentei R$ 2.800 no faturamento em 30 dias. Minhas clientes amaram.",
+      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    { 
+      n: "Camila Rocha", 
+      c: "Curitiba, PR", 
+      t: "Minha agenda ficou lotada. Virou o diferencial do meu estúdio.",
+      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    { 
+      n: "Juliana Alves", 
+      c: "Rio de Janeiro, RJ", 
+      t: "As clientes filmam stories toda vez. Marketing orgânico total.",
+      avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    { 
+      n: "Patrícia Lima", 
+      c: "Belo Horizonte, MG", 
+      t: "Comecei a cobrar +R$ 30 no protocolo e ninguém questiona.",
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    { 
+      n: "Fernanda Souza", 
+      c: "Porto Alegre, RS", 
+      t: "O nível de indicação triplicou. Melhor investimento do ano.",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200&h=200"
+    },
+    { 
+      n: "Renata Duarte", 
+      c: "Salvador, BA", 
+      t: "Meu salão virou referência de atendimento premium na região.",
+      avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=200&h=200"
+    },
   ];
   const loop = [...items, ...items];
   return (
@@ -770,9 +843,13 @@ function Testimonials() {
           {loop.map((it, i) => (
             <div key={i} className="w-[320px] shrink-0 rounded-3xl border border-border bg-white p-6 shadow-soft">
               <div className="flex items-center gap-3">
-                <div className="grid h-11 w-11 place-items-center rounded-full bg-brand-gradient font-semibold text-primary-foreground">
-                  {it.n[0]}
-                </div>
+                {it.avatar ? (
+                  <img src={it.avatar} alt={it.n} className="h-11 w-11 rounded-full object-cover border border-border" />
+                ) : (
+                  <div className="grid h-11 w-11 place-items-center rounded-full bg-brand-gradient font-semibold text-primary-foreground">
+                    {it.n[0]}
+                  </div>
+                )}
                 <div>
                   <div className="text-sm font-semibold">{it.n}</div>
                   <div className="text-xs text-ink-muted">{it.c}</div>
@@ -1062,17 +1139,17 @@ function SelectionModal({ isOpen, onClose }: SelectionModalProps) {
       name: "Massageador Terapimax - Branco Premium",
       image: heroImg,
       badge: "Clássico",
-      pricePix: "R$ 1.000 + frete",
-      priceInstallments: "10x de R$ 127",
+      pricePix: "R$ 1.180 + frete",
+      priceInstallments: "10x de R$ 137 sem juros",
       description: "O design elegante que combina perfeitamente com qualquer ambiente profissional ou residencial.",
     },
     {
       id: "preto",
       name: "Massageador Terapimax - Preto Absoluto",
-      image: colorsImg,
+      image: pretoAbsolutoImg,
       badge: "Exclusivo",
-      pricePix: "R$ 1.000 + frete",
-      priceInstallments: "10x de R$ 127",
+      pricePix: "R$ 1.180 + frete",
+      priceInstallments: "10x de R$ 137 sem juros",
       description: "Sofisticação e discrição em uma cor premium marcante para o seu estúdio.",
     },
     {
@@ -1081,8 +1158,8 @@ function SelectionModal({ isOpen, onClose }: SelectionModalProps) {
       image: cushionImg,
       badge: "Melhor Escolha",
       isPremium: true,
-      pricePix: "R$ 1.347 + frete",
-      priceInstallments: "10x de R$ 149",
+      pricePix: "R$ 1.560 + frete",
+      priceInstallments: "10x de R$ 165 sem juros",
       description: "Massageador de Pés + Almofada Massageadora Terapimax. A experiência de spa completa para o corpo todo.",
     },
   ];
