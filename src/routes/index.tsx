@@ -557,84 +557,98 @@ function Videos() {
     {
       id: 1,
       src: "/videos/reflexologia_podal (1).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (1).jpg",
       title: "Encantamento no Atendimento",
       tag: "Reação #1",
     },
     {
       id: 2,
       src: "/videos/reflexologia_podal (2).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (2).jpg",
       title: "Reação Imediata da Cliente",
       tag: "Reação #2",
     },
     {
       id: 3,
       src: "/videos/reflexologia_podal (3).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (3).jpg",
       title: "Sessão Completa de Bem-estar",
       tag: "Reação #3",
     },
     {
       id: 4,
       src: "/videos/reflexologia_podal (4).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (4).jpg",
       title: "Elevação do Padrão do Espaço",
       tag: "Reação #4",
     },
     {
       id: 5,
       src: "/videos/reflexologia_podal (5).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (5).jpg",
       title: "Conforto no Atendimento",
       tag: "Reação #5",
     },
     {
       id: 6,
       src: "/videos/reflexologia_podal (6).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (6).jpg",
       title: "Protocolo de Reflexologia Podal",
       tag: "Reação #6",
     },
     {
       id: 7,
       src: "/videos/reflexologia_podal (7).mp4",
+      poster: "/videos/thumbs/reflexologia_podal (7).jpg",
       title: "Fidelização e Experiência Uau",
       tag: "Reação #7",
     },
     {
       id: 8,
       src: "/videos/adriana_prova_social.mp4",
+      poster: "/videos/thumbs/adriana_prova_social.jpg",
       title: "Depoimento Adriana",
       tag: "Reação #8",
     },
     {
       id: 9,
       src: "/videos/anderson.mp4",
+      poster: "/videos/thumbs/anderson.jpg",
       title: "Depoimento Anderson",
       tag: "Reação #9",
     },
     {
       id: 10,
       src: "/videos/campanha_almofada.mp4",
+      poster: "/videos/thumbs/campanha_almofada.jpg",
       title: "Campanha Almofada",
       tag: "Reação #10",
     },
     {
       id: 11,
       src: "/videos/whatsapp_2025_01_09.mp4",
+      poster: "/videos/thumbs/whatsapp_2025_01_09.jpg",
       title: "Demonstração de Uso",
       tag: "Reação #11",
     },
     {
       id: 12,
       src: "/videos/whatsapp_2026_04_30.mp4",
+      poster: "/videos/thumbs/whatsapp_2026_04_30.jpg",
       title: "Experiência no Atendimento",
       tag: "Reação #12",
     },
     {
       id: 13,
       src: "/videos/testemunho_marcos.mp4",
+      poster: "/videos/thumbs/testemunho_marcos.jpg",
       title: "Testemunho Marcos",
       tag: "Reação #13",
     },
     {
       id: 14,
       src: "/videos/whatsapp_2025_01_05.mp4",
+      poster: "/videos/thumbs/whatsapp_2025_01_05.jpg",
       title: "Resultado e Satisfação",
       tag: "Reação #14",
     },
@@ -732,13 +746,12 @@ function Videos() {
               onClick={() => setActiveVideo(v.src)}
               className="group relative aspect-[9/16] w-[260px] sm:w-[280px] shrink-0 overflow-hidden rounded-3xl border border-border bg-black shadow-soft cursor-pointer transition hover:shadow-elevated hover:-translate-y-1 snap-start"
             >
-              {/* Vídeo Tag como Background (Carrega primeiro frame com fragmento #t=0.001 para mobile/iOS) */}
-              <video 
-                src={`${v.src}#t=0.001`} 
-                preload="metadata" 
-                muted 
-                playsInline 
-                className="absolute inset-0 h-full w-full object-cover opacity-80 brightness-[0.8] transition duration-500 group-hover:scale-105 group-hover:brightness-[0.7]" 
+              {/* Poster Thumbnail de Alta Performance (Instantâneo sem tela preta) */}
+              <img 
+                src={v.poster} 
+                alt={v.title}
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover opacity-80 brightness-[0.85] transition duration-500 group-hover:scale-105 group-hover:brightness-[0.75]" 
               />
               
               {/* Play Button Overlay */}
