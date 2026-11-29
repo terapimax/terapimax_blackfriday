@@ -245,9 +245,9 @@ function Hero({ onCta }: { onCta: () => void }) {
             <span className="text-gradient-brand">pernas pesadas.</span>
           </h1>
           <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-muted sm:text-lg">
-            O Terapimax faz <strong className="font-semibold text-ink">reflexologia podal</strong>{" "}
-            na planta dos pés e massageia as panturrilhas, com calor relaxante. Bastam 15 minutos no
-            sofá para aliviar o cansaço, ajudar a circulação e deixar o estresse ir embora.
+            Trabalho, casa, compromissos... seus pés acompanham cada passo. Agora, você pode oferecer
+            a eles uma experiência de massagem relaxante, com conforto e praticidade no seu próprio
+            sofá.
           </p>
         </div>
 
@@ -290,26 +290,9 @@ function Hero({ onCta }: { onCta: () => void }) {
           </div>
         </div>
 
-        {/* Preço + CTA */}
+        {/* CTA */}
         <div className="animate-rise [animation-delay:250ms] lg:col-start-1 lg:row-start-2 lg:self-start">
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:inline-flex lg:mt-0">
-            <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[oklch(0.82_0.13_358)]">
-                Preço de Black Friday
-              </div>
-              <div className="mt-0.5 font-display text-2xl font-extrabold sm:text-3xl">
-                {MASSAGEADOR.installments}x de {formatBRL(MASSAGEADOR.installmentValue)}{" "}
-                <span className="text-base font-semibold text-ink-muted">sem juros</span>
-              </div>
-            </div>
-            <div className="hidden h-10 w-px bg-white/10 sm:block" />
-            <div className="text-[15px] text-ink-muted">
-              ou <strong className="text-lg text-brand">{formatBRL(MASSAGEADOR.pix)}</strong> no Pix
-              <span className="block text-xs">economize {formatBRL(pixSavings(MASSAGEADOR))}</span>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <PrimaryCta onClick={onCta}>Quero meu alívio com desconto</PrimaryCta>
             <a
               href="#videos"
@@ -1693,12 +1676,12 @@ function OfferCard({
   const featured = !!offer.featured;
   const savings = pixSavings(offer);
   const pct = pixDiscountPercent(offer);
-  // no modal, só os 2 argumentos principais — o botão de compra precisa caber na primeira tela do celular
+  // No modal, destacar os dois benefícios principais de cada oferta.
   const features = compact ? offer.features.slice(0, 2) : offer.features;
 
   return (
     <article
-      className={`relative flex h-full flex-col rounded-[1.75rem] ${compact ? "p-4 sm:p-5" : "p-6 md:p-8"} ${
+      className={`relative flex h-full min-w-0 flex-col rounded-[1.75rem] ${compact ? "p-4 sm:p-5" : "p-6 md:p-8"} ${
         featured
           ? "border-spin bg-surface-2 shadow-glow-hot"
           : "border border-white/10 bg-surface-2/70 shadow-soft"
@@ -1718,13 +1701,13 @@ function OfferCard({
       </span>
 
       <div
-        className={`relative grid place-items-center overflow-hidden rounded-2xl bg-stage ${compact ? "mt-2 aspect-[5/2] sm:aspect-[16/9]" : "mt-3 aspect-[16/10]"}`}
+        className={`relative overflow-hidden rounded-2xl bg-stage ${compact ? "mt-2 h-48 sm:h-56" : "mt-3 aspect-[16/10]"}`}
       >
         <img
           src={offer.image}
           alt={offer.imageAlt}
           loading="lazy"
-          className="h-[86%] w-auto max-w-[92%] object-contain drop-shadow-premium transition duration-500 hover:scale-[1.04]"
+          className="absolute inset-0 h-full w-full object-contain p-4 drop-shadow-premium transition duration-500 hover:scale-[1.04] sm:p-5"
         />
         {offer.imageBadge ? (
           <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[oklch(0.7_0.18_50)] px-2.5 py-1 text-xs font-extrabold text-white shadow-[0_8px_24px_-8px_oklch(0.7_0.18_50/0.7)]">
@@ -1779,7 +1762,7 @@ function OfferCard({
               </span>
             )}
           </div>
-          <div className={`flex items-baseline gap-2 ${compact ? "mt-2" : "mt-3"}`}>
+          <div className={`flex flex-wrap items-baseline gap-2 ${compact ? "mt-2" : "mt-3"}`}>
             <span className="text-lg font-semibold text-ink-muted">{offer.installments}x de</span>
             <span
               className={`font-display font-extrabold leading-none ${compact ? "text-4xl" : "text-5xl"}`}
@@ -1809,9 +1792,9 @@ function OfferCard({
             trackWhatsAppClick(offer.name, offer.pix);
             onChoose?.();
           }}
-          className={`btn-shine flex w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp-gradient px-6 text-[17px] font-extrabold text-white shadow-glow-whatsapp transition duration-200 hover:-translate-y-0.5 hover:brightness-110 ${compact ? "mt-4 py-3.5" : "mt-5 py-4"}`}
+          className={`btn-shine flex w-full items-center justify-center gap-2.5 rounded-full bg-whatsapp-gradient text-center font-extrabold text-white shadow-glow-whatsapp transition duration-200 hover:-translate-y-0.5 hover:brightness-110 ${compact ? "mt-4 px-3 py-3.5 text-sm sm:text-[17px]" : "mt-5 px-6 py-4 text-[17px]"}`}
         >
-          <WhatsAppIcon className="h-6 w-6" /> Garantir pelo WhatsApp
+          <WhatsAppIcon className="h-6 w-6 shrink-0" /> Garantir pelo WhatsApp
         </a>
         <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-ink-muted">
           <Lock className="h-3.5 w-3.5 shrink-0" /> Mensagem pronta: você só confirma com o
@@ -2303,7 +2286,7 @@ function SelectionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       aria-labelledby="offer-modal-title"
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative z-10 max-h-[92dvh] w-full max-w-4xl animate-rise overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-surface px-4 pb-6 pt-7 shadow-elevated sm:rounded-[1.75rem] sm:p-8">
+      <div className="relative z-10 max-h-[92dvh] w-full min-w-0 max-w-5xl animate-rise overflow-y-auto rounded-t-[1.75rem] border border-white/10 bg-surface px-3 pb-6 pt-7 shadow-elevated sm:rounded-[1.75rem] sm:p-6 lg:p-8">
         <button
           ref={closeRef}
           type="button"
@@ -2337,7 +2320,7 @@ function SelectionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
           </p>
         </div>
 
-        <div className="mt-7 grid gap-7 md:mt-9 md:grid-cols-2 md:gap-5">
+        <div className="mt-7 grid min-w-0 grid-cols-1 gap-7 md:mt-9 lg:grid-cols-2 lg:gap-5">
           {OFFER_LIST.map((offer) => (
             <OfferCard key={offer.id} offer={offer} compact onChoose={onClose} />
           ))}
