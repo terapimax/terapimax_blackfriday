@@ -12,6 +12,10 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const SITE_DESCRIPTION =
+  "Massageador de pés com reflexologia podal, massagem nas panturrilhas e calor relaxante. Kit com almofada massageadora para lombar, coluna e cervical. Preço de Black Friday: 10x sem juros ou desconto no Pix.";
+const OG_IMAGE = "https://experiencia.terapimax.com.br/og-black-friday.jpg";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -76,22 +80,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Terapimax — Transforme seu atendimento em experiência premium" },
-      { name: "description", content: "Massageador profissional para salões, podólogas, manicures e clínicas. Aumente ticket médio, fidelize clientes e ofereça uma experiência inesquecível." },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#0f121a" },
+      { title: "Black Friday Terapimax — Alívio para pés e pernas cansadas" },
+      { name: "description", content: SITE_DESCRIPTION },
       { name: "author", content: "Terapimax" },
-      { property: "og:title", content: "Terapimax — Transforme seu atendimento em experiência premium" },
-      { property: "og:description", content: "Massageador profissional para salões, podólogas, manicures e clínicas. Aumente ticket médio, fidelize clientes e ofereça uma experiência inesquecível." },
+      {
+        property: "og:title",
+        content: "Black Friday Terapimax — Alívio para pés e pernas cansadas",
+      },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
       { property: "og:url", content: "https://experiencia.terapimax.com.br" },
       { property: "og:site_name", content: "Terapimax" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Terapimax — Transforme seu atendimento em experiência premium" },
-      { name: "twitter:description", content: "Massageador profissional para salões, podólogas, manicures e clínicas. Aumente ticket médio, fidelize clientes e ofereça uma experiência inesquecível." },
-      { property: "og:image", content: "https://experiencia.terapimax.com.br/og-image.png" },
-      { property: "og:image:secure_url", content: "https://experiencia.terapimax.com.br/og-image.png" },
-      { property: "og:image:type", content: "image/png" },
-      { name: "twitter:image", content: "https://experiencia.terapimax.com.br/og-image.png" },
+      {
+        name: "twitter:title",
+        content: "Black Friday Terapimax — Alívio para pés e pernas cansadas",
+      },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:secure_url", content: OG_IMAGE },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Black Friday Terapimax: massageador de pés por 10x de R$ 137 sem juros",
+      },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
     links: [
       {
@@ -103,7 +121,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -114,7 +135,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
