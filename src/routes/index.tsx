@@ -582,10 +582,6 @@ function Benefits({ onCta }: { onCta: () => void }) {
         </div>
         <div className="reveal mt-12 flex flex-col items-center gap-3 text-center">
           <PrimaryCta onClick={onCta}>Quero sentir esse alívio</PrimaryCta>
-          <p className="text-sm text-ink-muted">
-            Black Friday: {MASSAGEADOR.installments}x de {formatBRL(MASSAGEADOR.installmentValue)}{" "}
-            sem juros · até {MAX_PIX_DISCOUNT}% off no Pix
-          </p>
         </div>
       </div>
     </section>
